@@ -28,7 +28,7 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <svelte:head>
-  <title>Bwalia HR | Workforce clarity</title>
+  <title>Hrvanta HR | Workforce clarity</title>
   <meta name="description" content="A Zambia-first HR compliance workspace." />
 </svelte:head>
 
@@ -40,14 +40,14 @@
     ></div>
     <div class="relative mx-auto w-full px-4 lg:px-6 xl:max-w-7xl">
       <nav class="flex h-16 items-center justify-between gap-4" aria-label="Primary">
-        <a href="/" class="flex shrink-0 items-center gap-2.5" aria-label="Bwalia HR home">
+        <a href="/" class="flex shrink-0 items-center gap-2.5" aria-label="Hrvanta HR home">
           <span
             class="grid h-8 w-8 place-items-center rounded-[9px] bg-kui-light-gray-1000 text-[15px] font-bold text-white dark:bg-kui-dark-gray-1000 dark:text-kui-dark-bg"
-            aria-hidden="true">B</span
+            aria-hidden="true">H</span
           >
           <span
             class="text-[17px] font-medium tracking-tight text-kui-light-gray-1000 dark:text-kui-dark-gray-1000"
-            >bwalia <strong class="font-bold text-kui-light-green-700 dark:text-kui-dark-green-600"
+            >hrvanta <strong class="font-bold text-kui-light-green-700 dark:text-kui-dark-green-600"
               >hr</strong
             ></span
           >
@@ -89,16 +89,16 @@
           <a
             href="/"
             class="flex items-center gap-2.5"
-            aria-label="Bwalia HR home"
+            aria-label="Hrvanta HR home"
             onclick={closeMenu}
           >
             <span
               class="grid h-8 w-8 place-items-center rounded-[9px] bg-kui-light-gray-1000 text-[15px] font-bold text-white dark:bg-kui-dark-gray-1000 dark:text-kui-dark-bg"
-              aria-hidden="true">B</span
+              aria-hidden="true">H</span
             >
             <span
               class="text-[17px] font-medium tracking-tight text-kui-light-gray-1000 dark:text-kui-dark-gray-1000"
-              >bwalia <strong
+              >hrvanta <strong
                 class="font-bold text-kui-light-green-700 dark:text-kui-dark-green-600">hr</strong
               ></span
             >

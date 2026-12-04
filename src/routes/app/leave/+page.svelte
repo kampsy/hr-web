@@ -35,7 +35,7 @@
   function onFilter() { void load(); }
 </script>
 
-<svelte:head><title>Leave | Bwalia HR</title></svelte:head>
+<svelte:head><title>Leave | Hrvanta HR</title></svelte:head>
 
 <div class="page-wrap">
   <header class="page-header">

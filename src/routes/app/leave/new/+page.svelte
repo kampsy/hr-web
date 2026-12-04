@@ -40,7 +40,7 @@
   }
 </script>
 
-<svelte:head><title>Request leave | Bwalia HR</title></svelte:head>
+<svelte:head><title>Request leave | Hrvanta HR</title></svelte:head>
 
 <div class="page-wrap">
   <a class="back-link" href="/app/leave">← Back to leave</a>

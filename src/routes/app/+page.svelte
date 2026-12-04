@@ -17,7 +17,7 @@
   });
 </script>
 
-<svelte:head><title>Overview | Bwalia HR</title></svelte:head>
+<svelte:head><title>Overview | Hrvanta HR</title></svelte:head>
 
 <div class="page-wrap">
   <header class="page-header"><div><p class="breadcrumb">Workspace / Overview</p><h1>Good morning{user ? `, ${user.first_name}` : ""}.</h1><p class="subtitle">Here is the shape of your HR workspace today.</p></div><div class="header-date"><span class="date-icon">◷</span><span><small>Today</small><b>{new Intl.DateTimeFormat("en-ZM", { day: "numeric", month: "short", year: "numeric" }).format(new Date())}</b></span></div></header>

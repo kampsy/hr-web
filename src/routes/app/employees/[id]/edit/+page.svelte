@@ -34,6 +34,16 @@
       legal_category: emp.legal_category,
       contract_type: emp.contract_type,
       start_date: emp.start_date,
+      minimum_wage_order: emp.minimum_wage_order,
+      minimum_wage_category: emp.minimum_wage_category,
+      minimum_wage_order_reference: emp.minimum_wage_order_reference,
+      minimum_wage_exemption_reason: emp.minimum_wage_exemption_reason,
+      unionised: emp.unionised,
+      public_service_vehicle: emp.public_service_vehicle,
+      gratuity_eligibility: emp.gratuity_eligibility,
+      resides_more_than_3km: emp.resides_more_than_3km,
+      employer_provides_transport: emp.employer_provides_transport,
+      employer_provides_meals: emp.employer_provides_meals,
       basic_salary: emp.basic_salary,
       employer_provides_accommodation: emp.employer_provides_accommodation,
       napsa_number: emp.napsa_number ?? "",
@@ -49,7 +59,7 @@
   }
 </script>
 
-<svelte:head><title>{employee ? `Edit ${employee.first_name} ${employee.last_name}` : "Edit employee"} | Bwalia HR</title></svelte:head>
+<svelte:head><title>{employee ? `Edit ${employee.first_name} ${employee.last_name}` : "Edit employee"} | Hrvanta HR</title></svelte:head>
 
 <div class="page-wrap"><a class="back-link" href={employee ? `/app/employees/${employee.id}` : "/app/employees"}>← Back to employee</a><div class="form-intro"><p class="eyebrow">Employee record / Edit</p><h1>Edit employee.</h1><p>Keep the record current. Every change is captured in the audit trail.</p></div>{#if loading}<p class="loading-note">Loading employee record...</p>{:else if error}<p class="error-note" role="alert">{error}</p>{:else if employee}<EmployeeForm initial={toInput(employee)} submitLabel="Save changes" cancelHref={`/app/employees/${employee.id}`} onSave={save} />{/if}</div>
 

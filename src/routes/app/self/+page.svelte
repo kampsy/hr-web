@@ -18,7 +18,7 @@
   });
 </script>
 
-<svelte:head><title>My record | Bwalia HR</title></svelte:head>
+<svelte:head><title>My record | Hrvanta HR</title></svelte:head>
 
 <div class="page-wrap">
   <header class="page-header">

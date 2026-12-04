@@ -108,6 +108,10 @@ Implementation roadmap for the `hr-web` frontend and `hr-cloud` REST backend.
 - [x] Employee search.
 - [x] Empty, loading, error, and mobile states.
 - [x] Employee frontend edit page.
+- [x] Minimum-wage order/category, unionisation, PSV and exemption classification.
+- [x] Effective-dated minimum basic-pay validation for configured Zambia orders.
+- [x] Current contract start/end and actual termination dates visible on employee/contract views.
+- [x] Internship contract type and required scheduled end date for time-bound contracts.
 - [x] Department administration.
 - [x] Position administration.
 - [x] Supervisor administration and selection.
@@ -206,46 +210,44 @@ Implementation roadmap for the `hr-web` frontend and `hr-cloud` REST backend.
 - [x] Source and reference fields.
 - [x] Change history.
 - [ ] Authorised approval.
-- [ ] Minimum wages by sector and job category.
+- [x] Minimum wages by sector and job category with effective-date validation.
 - [x] PAYE bands.
 - [x] NAPSA basis, rate, and ceiling.
 - [x] NHIMA basis and rate.
-- [ ] Housing percentage.
-- [ ] Transport allowance rules.
-- [ ] Lunch allowance rules.
-- [ ] Pension settings.
-- [ ] Gratuity settings.
+- [x] Housing percentage.
+- [x] Transport allowance rules.
+- [x] Lunch allowance rules.
+- [x] Hrvanta pension settings (distinct from NAPSA).
+- [x] Gratuity settings with employee-specific eligibility review.
 - [ ] Leave rules.
 - [x] Statutory rule administration frontend.
 - [x] Verified official Zambia rule seed data.
 
 ## Phase 8: Payroll
 
-- [ ] Payroll periods.
+- [x] Calendar-month payroll periods.
 - [ ] Payroll cut-off configuration.
-- [ ] Employee legal-category evaluation.
-- [ ] Minimum-wage compliance check.
-- [ ] Housing calculation.
-- [ ] Transport calculation.
-- [ ] Lunch calculation.
-- [ ] Contractual allowance calculation.
-- [ ] Gross earnings calculation.
-- [ ] Employee NAPSA deduction.
-- [ ] Employer NAPSA contribution.
-- [ ] Employee NHIMA deduction.
-- [ ] Employer NHIMA contribution.
-- [ ] PAYE calculation.
-- [ ] Pension calculation.
-- [ ] Gratuity calculation.
-- [ ] Leave-related payroll items.
-- [ ] Net salary calculation.
-- [ ] Employer cost calculation.
-- [ ] Payroll exceptions.
-- [ ] Payroll approval workflow.
-- [ ] Payroll locking.
-- [ ] Payslip generation.
-- [ ] Payslip storage and employee access.
-- [ ] Payroll audit records.
+- [ ] Attendance and leave inputs; employer rubric not agreed.
+- [ ] Minimum-wage payroll exception review.
+- [x] Housing calculation from effective rules.
+- [x] Conditional transport and lunch calculations.
+- [x] Contractual allowance calculation.
+- [x] Gross earnings calculation.
+- [x] Employee NAPSA deduction on gross, capped by effective ceiling.
+- [x] Employer NAPSA contribution separated from payslip deductions.
+- [x] Employee NHIMA deduction.
+- [x] Employer NHIMA contribution.
+- [x] Progressive PAYE calculation.
+- [x] Separate employee/employer Hrvanta pension shares.
+- [x] Gratuity accrual as employer cost, with eligibility exceptions.
+- [ ] Final gratuity/leave payout; termination settlement and leave formula need review.
+- [x] Net salary calculation.
+- [x] Employer cost calculation.
+- [x] Payroll exceptions block approval.
+- [x] Payroll approval restricted to directors/super administrators.
+- [x] Payroll locking and immutable employee result snapshots.
+- [x] Employee payslip view, limited to locked payroll.
+- [x] Payroll audit records.
 
 ## Phase 9: Performance and Self-Service
 
@@ -261,7 +263,7 @@ Implementation roadmap for the `hr-web` frontend and `hr-cloud` REST backend.
 - [ ] Employee self-service portal.
 - [ ] Personal information view.
 - [ ] Contract and probation view.
-- [ ] Payslip view.
+- [x] Payslip view for locked payroll periods.
 - [ ] Leave requests and balances.
 - [ ] Performance assessments.
 - [ ] HR communications.
@@ -322,9 +324,12 @@ Implementation roadmap for the `hr-web` frontend and `hr-cloud` REST backend.
 - [x] Backend `go vet` passes.
 - [x] Frontend `svelte-check` passes.
 - [x] Frontend `oxlint` passes.
+- [x] Payroll calculation unit tests pass.
+- [x] Payroll workflow frontend type checks.
 - [x] Frontend production build passes.
 - [x] Svelte autofixer passes for implemented components.
-- [x] PostgreSQL migrations have been applied through probation migration `004`.
+- [x] PostgreSQL migrations `001`–`013` have been applied to the local test database.
+- [ ] Payroll migrations `014`–`015` applied and exercised against PostgreSQL.
 - [x] Authentication smoke test completed.
 - [x] Employee creation smoke test completed.
 - [x] Contract creation and expiry-query smoke test completed.

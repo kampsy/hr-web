@@ -59,7 +59,7 @@
   }
 </script>
 
-<svelte:head><title>Settings | Bwalia HR</title></svelte:head>
+<svelte:head><title>Settings | Hrvanta HR</title></svelte:head>
 
 <div class="page-wrap">
   <header class="page-header">

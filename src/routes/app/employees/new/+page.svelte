@@ -9,7 +9,7 @@
   }
 </script>
 
-<svelte:head><title>Add employee | Bwalia HR</title></svelte:head>
+<svelte:head><title>Add employee | Hrvanta HR</title></svelte:head>
 
 <div class="page-wrap"><a class="back-link" href="/app/employees">← Back to employees</a><div class="form-intro"><p class="eyebrow">Employee record / New</p><h1>Add an employee.</h1><p>Start with the facts your HR workspace can build on. You can add documents and agreements as the record develops.</p></div><EmployeeForm submitLabel="Create employee" cancelHref="/app/employees" onSave={save} /></div>
 

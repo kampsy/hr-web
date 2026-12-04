@@ -28,7 +28,7 @@
   function onKindChange() { void load(); }
 </script>
 
-<svelte:head><title>Statutory rules | Bwalia HR</title></svelte:head>
+<svelte:head><title>Statutory rules | Hrvanta HR</title></svelte:head>
 
 <div class="page-wrap">
   <header class="page-header">

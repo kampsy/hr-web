@@ -43,7 +43,7 @@
   onMount(() => void load());
 </script>
 
-<svelte:head><title>Team members | Bwalia HR</title></svelte:head>
+<svelte:head><title>Team members | Hrvanta HR</title></svelte:head>
 
 <div class="page-wrap">
   <header class="page-header">

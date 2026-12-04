@@ -15,7 +15,7 @@
   });
 </script>
 
-<svelte:head><title>{rule ? `${rule.kind} rule` : "Statutory rule"} | Bwalia HR</title></svelte:head>
+<svelte:head><title>{rule ? `${rule.kind} rule` : "Statutory rule"} | Hrvanta HR</title></svelte:head>
 
 <div class="page-wrap">
   <a class="back-link" href="/app/rules">← Back to rules</a>

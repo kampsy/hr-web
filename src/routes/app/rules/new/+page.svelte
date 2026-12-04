@@ -39,7 +39,7 @@
   }
 </script>
 
-<svelte:head><title>Add rule | Bwalia HR</title></svelte:head>
+<svelte:head><title>Add rule | Hrvanta HR</title></svelte:head>
 
 <div class="page-wrap">
   <a class="back-link" href="/app/rules">← Back to rules</a>

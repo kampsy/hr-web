@@ -11,6 +11,30 @@
   let loading = $state(true);
   let error = $state("");
   let docKey = $state(0);
+  let isPermanent = $derived((employee?.current_contract_type ?? employee?.contract_type) === "permanent");
+
+  const minimumWageOrderLabels: Record<string, string> = {
+    unassessed: "Unassessed",
+    general_si_48_2023: "General Order — SI No. 48 of 2023",
+    shop_si_50_2023: "Shop Order — SI No. 50 of 2023",
+    domestic_si_49_2023: "Domestic Order — SI No. 49 of 2023",
+    truck_bus_si_3_2025: "Truck and Bus Drivers — SI No. 3 of 2025",
+    other_sector: "Other sector",
+    not_covered: "Not covered"
+  };
+
+  const formatMinimumWageOrder = (order: string, reference: string) => {
+    const label = minimumWageOrderLabels[order] ?? order.replaceAll("_", " ");
+    return [label, reference].filter(Boolean).join(" — ") || "Not recorded";
+  };
+
+  const formatMinimumWageCategory = (category: string) => {
+    if (category.startsWith("category_")) return `Category ${category.slice("category_".length).toUpperCase()}`;
+    if (category.startsWith("grade_")) return `Grade ${category.slice("grade_".length).toUpperCase()}`;
+    return category.replaceAll("_", " ").replace(/\b\w/g, (character) => character.toUpperCase());
+  };
+
+  const formatDate = (date: string) => new Intl.DateTimeFormat("en-ZM", { day: "numeric", month: "long", year: "numeric" }).format(new Date(date));
 
   onMount(async () => {
     try {
@@ -23,7 +47,7 @@
   });
 </script>
 
-<svelte:head><title>{employee ? `${employee.first_name} ${employee.last_name}` : "Employee"} | Bwalia HR</title></svelte:head>
+<svelte:head><title>{employee ? `${employee.first_name} ${employee.last_name}` : "Employee"} | Hrvanta HR</title></svelte:head>
 
 <div class="page-wrap">
   <a class="back-link" href="/app/employees">← Back to employees</a>
@@ -33,7 +57,7 @@
     <div class="error-banner" role="alert">{error}<button onclick={() => goto("/app/employees")}>Return to employees</button></div>
   {:else if employee}
     <header class="profile-header"><div class="profile-person"><span class="large-avatar">{employee.first_name.slice(0, 1)}{employee.last_name.slice(0, 1)}</span><div><p class="eyebrow">Employee record / {employee.employee_number}</p><h1>{employee.first_name} {employee.last_name}</h1><p>{employee.position_title || "Position not assigned"} · {employee.department_name || "Department not assigned"}</p></div></div><div class="profile-actions"><span class={`status ${employee.employment_status}`}>{employee.employment_status}</span>{#if can("employee.update")}<a class="edit-link" href={`/app/employees/${employee.id}/edit`}>Edit record</a>{/if}</div></header>
-    <div class="profile-grid"><section class="panel"><div class="panel-heading"><div><p class="eyebrow">Identity</p><h2>Personal details</h2></div><span>01</span></div><dl><div><dt>Full name</dt><dd>{employee.first_name} {employee.last_name}</dd></div><div><dt>Employee number</dt><dd>{employee.employee_number}</dd></div><div><dt>Work email</dt><dd>{employee.email || "Not provided"}</dd></div><div><dt>Phone number</dt><dd>{employee.phone || "Not provided"}</dd></div><div><dt>NRC / ID number</dt><dd>{employee.nrc_number || "Not provided"}</dd></div></dl></section><section class="panel"><div class="panel-heading"><div><p class="eyebrow">Employment</p><h2>Current arrangement</h2></div><span>02</span></div><dl><div><dt>Start date</dt><dd>{new Intl.DateTimeFormat("en-ZM", { day: "numeric", month: "long", year: "numeric" }).format(new Date(employee.start_date))}</dd></div><div><dt>Legal category</dt><dd class="capitalize">{employee.legal_category.replaceAll("_", " ")}</dd></div><div><dt>Contract type</dt><dd class="capitalize">{employee.contract_type.replaceAll("_", " ")}</dd></div><div><dt>Supervisor</dt><dd>{employee.supervisor_name || "Not assigned"}</dd></div></dl></section><section class="panel"><div class="panel-heading"><div><p class="eyebrow">Compensation</p><h2>Current terms</h2></div><span>03</span></div><dl><div><dt>Basic monthly salary</dt><dd class="salary">K {employee.basic_salary}</dd></div><div><dt>Accommodation</dt><dd>{employee.employer_provides_accommodation ? "Employer provided" : "Not provided"}</dd></div><div><dt>NAPSA registration</dt><dd>{employee.napsa_number || "Not provided"}</dd></div><div><dt>NHIMA registration</dt><dd>{employee.nhima_number || "Not provided"}</dd></div></dl></section><section class="panel attention-panel"><div class="panel-heading"><div><p class="eyebrow">Record health</p><h2>Next additions</h2></div><span>04</span></div><div class="next-item"><span>→</span><div><b>Contract details</b><small>Add the agreement dates and terms when ready.</small></div></div><div class="next-item"><span>→</span><div><b>Employee documents</b><small>Store identification and employment documents securely.</small></div></div><div class="next-item"><span>→</span><div><b>Probation</b><small>Set a decision date to prevent silent expiry.</small></div></div></section></div>
+    <div class="profile-grid"><section class="panel"><div class="panel-heading"><div><p class="eyebrow">Identity</p><h2>Personal details</h2></div><span>01</span></div><dl><div><dt>Full name</dt><dd>{employee.first_name} {employee.last_name}</dd></div><div><dt>Employee number</dt><dd>{employee.employee_number}</dd></div><div><dt>Work email</dt><dd>{employee.email || "Not provided"}</dd></div><div><dt>Phone number</dt><dd>{employee.phone || "Not provided"}</dd></div><div><dt>NRC / ID number</dt><dd>{employee.nrc_number || "Not provided"}</dd></div></dl></section><section class="panel"><div class="panel-heading"><div><p class="eyebrow">Employment</p><h2>Current arrangement</h2></div><span>02</span></div><dl><div><dt>Employment start date</dt><dd>{formatDate(employee.start_date)}</dd></div>{#if employee.current_contract_start_date}<div><dt>Current contract start</dt><dd>{formatDate(employee.current_contract_start_date)}</dd></div>{/if}<div><dt>Employment end date</dt><dd>{employee.employment_end_date ? formatDate(employee.employment_end_date) : isPermanent ? "No scheduled end date" : "End date not recorded"}</dd></div><div><dt>Legal category</dt><dd class="capitalize">{employee.legal_category.replaceAll("_", " ")}</dd></div><div><dt>Contract type</dt><dd class="capitalize">{(employee.current_contract_type ?? employee.contract_type).replaceAll("_", " ")}</dd></div><div><dt>Minimum wage order</dt><dd>{formatMinimumWageOrder(employee.minimum_wage_order, employee.minimum_wage_order_reference)}</dd></div><div><dt>Minimum wage category</dt><dd>{employee.minimum_wage_category ? formatMinimumWageCategory(employee.minimum_wage_category) : "Not recorded"}</dd></div>{#if employee.minimum_wage_order === "truck_bus_si_3_2025"}<div><dt>Public-service vehicle (PSV) driver</dt><dd>{employee.public_service_vehicle ? "Yes" : "No"}</dd></div>{/if}<div><dt>Unionised</dt><dd>{employee.unionised ? "Yes" : "No"}</dd></div>{#if employee.minimum_wage_exemption_reason}<div><dt>Exemption reason</dt><dd>{employee.minimum_wage_exemption_reason}</dd></div>{/if}<div><dt>Supervisor</dt><dd>{employee.supervisor_name || "Not assigned"}</dd></div></dl></section><section class="panel"><div class="panel-heading"><div><p class="eyebrow">Compensation</p><h2>Current terms</h2></div><span>03</span></div><dl><div><dt>Basic monthly salary</dt><dd class="salary">K {employee.basic_salary}</dd></div><div><dt>Accommodation</dt><dd>{employee.employer_provides_accommodation ? "Employer provided" : "Not provided"}</dd></div><div><dt>NAPSA registration</dt><dd>{employee.napsa_number || "Not provided"}</dd></div><div><dt>NHIMA registration</dt><dd>{employee.nhima_number || "Not provided"}</dd></div></dl></section><section class="panel attention-panel"><div class="panel-heading"><div><p class="eyebrow">Record health</p><h2>Next additions</h2></div><span>04</span></div><div class="next-item"><span>→</span><div><b>Contract details</b><small>Add the agreement dates and terms when ready.</small></div></div><div class="next-item"><span>→</span><div><b>Employee documents</b><small>Store identification and employment documents securely.</small></div></div><div class="next-item"><span>→</span><div><b>Probation</b><small>Set a decision date to prevent silent expiry.</small></div></div></section></div>
     <section class="panel documents-panel"><div class="panel-heading"><div><p class="eyebrow">Documents</p><h2>Employee documents</h2></div><DocumentUpload employeeId={employee.id} onUploaded={() => docKey++} /></div>{#key docKey}<DocumentList employeeId={employee.id} />{/key}</section>
   {/if}
 </div>

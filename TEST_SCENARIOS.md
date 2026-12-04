@@ -32,6 +32,14 @@
 - [ ] Create a permanent employee.
 - [ ] Create a fixed-term employee.
 - [ ] Create a temporary employee category.
+- [ ] Assign a General Order SI 48/2023 wage category and reject salary below its effective monthly basic-pay floor.
+- [ ] Assign a Shop Workers SI 50/2023 category and reject salary below its effective floor.
+- [ ] Assign a domestic-worker SI 49/2023 floor.
+- [ ] Assign a covered public-service bus/truck driver under SI 3/2025; verify the rate and reject the special order for unionised or non-PSV employees.
+- [ ] Record an alternative sector order reference or an exemption reason; verify an unassessed classification is visibly identified.
+- [ ] Create an internship and confirm its scheduled end date is required and displayed.
+- [ ] Create a permanent contract with no scheduled end date; terminate it and confirm the actual termination date is displayed.
+- [ ] Confirm fixed-term/casual/short-term contract end dates appear in the employee directory and profile.
 - [ ] Reject a duplicate employee number.
 - [ ] Reject an empty employee number.
 - [ ] Reject an empty first name.
@@ -153,7 +161,7 @@
 - [ ] Confirm `super_administrator` and `employer_director` can view, create, update, and decide across all modules.
 - [ ] Confirm `hr_manager` can create/update employees, contracts, probation, and reference data, and view the audit trail.
 - [ ] Confirm `hr_manager` receives a 403 on `POST /members` and `PUT /members/:userID`.
-- [ ] Confirm `payroll_officer`, `supervisor`, and `employee` are view-only across all modules.
+- [ ] Confirm `payroll_officer` can view/run payroll but cannot approve or lock; `supervisor` and `employee` remain view-only outside self-service.
 - [ ] Confirm a view-only role receives a 403 when creating an employee, contract, probation period, department, or position.
 - [ ] Confirm a view-only role receives a 403 when recording a contract or probation decision.
 - [ ] Confirm a view-only role receives a 403 on the audit trail API.
@@ -161,6 +169,7 @@
 - [ ] Confirm `Add employee`, `Add contract`, `Add probation`, and reference-data add forms are hidden for view-only roles.
 - [ ] Confirm decision buttons on contract and probation profiles are hidden for roles without `*.decide`.
 - [ ] Confirm `Edit record` is hidden for roles without `employee.update`.
+- [ ] Confirm payroll create/calculate controls require `payroll.run`, approve requires `payroll.approve`, and lock requires `payroll.lock`.
 
 ## Team Members (directory)
 
@@ -261,6 +270,27 @@
 - [ ] Confirm employee view is scoped to self/reports for non-privileged (HR sees all).
 - [ ] Confirm `GET /leave/balances?employee_id=&year=` returns accrued/taken/closing; `GET /leave/balances` returns self (+ reports for supervisor).
 
+## Payroll
+
+- [ ] Confirm the Payroll sidebar link is shown only to roles with `payroll.view`.
+- [ ] Create a payroll period for a complete calendar month; reject a partial-month period and a duplicate period.
+- [ ] Confirm payroll periods are organisation-scoped and payroll officers/HR can create or calculate, but only directors/super administrators can approve and lock.
+- [ ] Calculate payroll for employees with accommodation, transport eligibility, and meal-provision combinations; verify only applicable allowances are included.
+- [ ] Verify PAYE uses progressive bands and gross includes basic pay plus earnings/allowances.
+- [ ] Verify employee NAPSA is 5% of gross up to the configured ceiling and employer NAPSA is a separate employer cost.
+- [ ] Verify employee pension is 5% of basic for configured eligible contracts and employer pension is never included in the employee payslip response.
+- [ ] Verify NHIMA employee deduction and employer contribution are shown separately.
+- [ ] Verify gratuity accrual is 25% of eligible basic pay and appears only in employer costs.
+- [ ] Confirm pending gratuity eligibility, partial-period employment, on-leave status, and a final settlement each create visible exceptions and prevent approval.
+- [ ] Fix an employee exception and recalculate; confirm the previous draft calculation is replaced by a new snapshot and the exception count updates.
+- [ ] Confirm a period cannot be approved while any payroll exception remains.
+- [ ] Confirm an approved period cannot be recalculated and only an approved period can be locked.
+- [ ] Confirm locking records actor/time and employee payslips become available only after locking.
+- [ ] Confirm employee payslip endpoints return only the linked employee's locked payslip, earnings, employee deductions, and net pay; no organisation totals or employer-only costs are exposed.
+- [ ] Confirm an unlinked employee or another organisation cannot access the payslip.
+- [ ] Test payroll period, result register, exception display, and payslip views on a narrow/mobile viewport.
+- [ ] Confirm final gratuity payout, leave payout, attendance adjustment, and statutory leave payout formula remain explicitly blocked for HR review rather than silently calculated.
+
 ## Audit Trail
 
 - [ ] Confirm employee creation creates an audit event.
@@ -312,4 +342,4 @@ The employee endpoint requires an authenticated session cookie.
   user account is kept). Self-service is read-only (own record + reports for
   supervisors); self-service profile editing is not implemented yet.
 - Access control is action-level RBAC scoped strictly per organisation; there is no cross-organisation or platform-level admin role yet.
-- Contract and probation workflows are done; leave and payroll are subsequent modules. Documents minimal slice (employee-linked, private MinIO) is done.
+- Contract and probation workflows are done. Payroll v1 covers monthly calculation, review, approval, locking, and employee payslips; attendance integration, final gratuity/leave settlements, and the statutory leave-payout formula remain unresolved. Documents minimal slice (employee-linked, private MinIO) is done.

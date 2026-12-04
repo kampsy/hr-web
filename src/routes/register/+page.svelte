@@ -26,15 +26,15 @@
   }
 </script>
 
-<svelte:head><title>Create workspace | Bwalia HR</title></svelte:head>
+<svelte:head><title>Create workspace | Hrvanta HR</title></svelte:head>
 
 <main class="register-page">
-  <nav><a class="brand" href="/"><span class="brand-mark">B</span><span>bwalia <strong>hr</strong></span></a><span>Already have access? <a href="/login">Sign in</a></span></nav>
+  <nav><a class="brand" href="/"><span class="brand-mark">H</span><span>hrvanta <strong>hr</strong></span></a><span>Already have access? <a href="/login">Sign in</a></span></nav>
   <section class="register-wrap">
     <div class="register-intro"><p class="eyebrow">Start with the foundation</p><h1>Give your people operations a place to land.</h1><p>Set up your organisation workspace. You can add your departments, employees and policies next.</p></div>
     <form class="register-card" onsubmit={submit}>
       <div class="form-heading"><span>01</span><h2>Organisation details</h2></div>
-      <label for="organisation">Workspace name</label><input id="organisation" bind:value={organisationName} placeholder="e.g. Bwalia Logistics" required />
+      <label for="organisation">Workspace name</label><input id="organisation" bind:value={organisationName} placeholder="e.g. Hrvanta Logistics" required />
       <label for="legal">Legal name</label><input id="legal" bind:value={legalName} placeholder="Registered business name" required />
       <div class="form-heading second"><span>02</span><h2>Your account</h2></div>
       <div class="two-col"><div><label for="first-name">First name</label><input id="first-name" bind:value={firstName} required /></div><div><label for="last-name">Last name</label><input id="last-name" bind:value={lastName} required /></div></div>
@@ -42,7 +42,7 @@
       <label for="password">Password <small>12 characters minimum</small></label><input id="password" type="password" autocomplete="new-password" bind:value={password} minlength="12" required />
       {#if error}<p class="form-error" role="alert">{error}</p>{/if}
       <button class="submit" type="submit" disabled={loading}>{loading ? "Creating workspace..." : "Create workspace"}<span aria-hidden="true">→</span></button>
-      <p class="terms">By continuing, you agree to use Bwalia responsibly for confidential workforce information.</p>
+      <p class="terms">By continuing, you agree to use Hrvanta responsibly for confidential workforce information.</p>
     </form>
   </section>
 </main>

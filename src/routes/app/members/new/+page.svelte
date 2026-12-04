@@ -16,7 +16,7 @@
   }
 </script>
 
-<svelte:head><title>Add member | Bwalia HR</title></svelte:head>
+<svelte:head><title>Add member | Hrvanta HR</title></svelte:head>
 
 <div class="page-wrap">
   <a class="back-link" href="/app/members">← Back to members</a>

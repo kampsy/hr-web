@@ -2,8 +2,7 @@
   import { goto } from "$app/navigation";
   import { onMount } from "svelte";
   import { Badge, Button, Note, Spinner, Textarea } from "kampsy-ui";
-  import * as Modal from "kampsy-ui";
-  import * as Select from "kampsy-ui";
+  import { Modal, Select } from "kampsy-ui";
   import { ArrowLeft } from "kampsy-ui/icons";
   import { api, type LeaveRequest } from "../../../../lib/api";
   import { can } from "../../../../lib/stores/auth";
@@ -85,7 +84,7 @@
   }
 </script>
 
-<svelte:head><title>{req ? `${titleCase(req.kind)} leave` : "Leave"} | Bwalia HR</title></svelte:head>
+<svelte:head><title>{req ? `${titleCase(req.kind)} leave` : "Leave"} | Hrvanta HR</title></svelte:head>
 
 <div class="mx-auto max-w-4xl px-6 py-10 text-kui-light-gray-1000 dark:text-kui-dark-gray-1000">
   <Button variant="tertiary" size="small" onclick={() => goto("/app/leave")}>

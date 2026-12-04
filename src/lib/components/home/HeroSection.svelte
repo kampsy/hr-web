@@ -16,7 +16,7 @@
       <p
         class="mt-6 max-w-xl text-lg leading-relaxed text-kui-light-gray-900 dark:text-kui-dark-gray-900"
       >
-        Bwalia brings employee records, contracts, probation and compliance signals into one
+        Hrvanta brings employee records, contracts, probation and compliance signals into one
         considered workspace for growing Zambian teams.
       </p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -143,7 +143,7 @@
             >
             <div class="relative flex min-w-0 flex-1 items-center overflow-hidden leading-5 whitespace-nowrap">
               <span class="min-w-0 truncate text-kui-light-gray-600 dark:text-kui-dark-gray-600"
-                >Ask Bwalia anything…</span
+                >Ask Hrvanta anything…</span
               >
             </div>
             <span class="flex size-6 shrink-0 items-center justify-center text-kui-light-gray-900 dark:text-kui-dark-gray-900">

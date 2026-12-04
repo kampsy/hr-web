@@ -17,7 +17,7 @@
   });
 </script>
 
-<svelte:head><title>Audit Trail | Bwalia HR</title></svelte:head>
+<svelte:head><title>Audit Trail | Hrvanta HR</title></svelte:head>
 
 <div class="page-wrap">
   <header class="page-header">

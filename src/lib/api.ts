@@ -1,6 +1,6 @@
-import { env } from "$app/env/public";
+import { PUBLIC_API_URL } from "$app/env/public";
 
-const apiBase = env.PUBLIC_API_URL || "http://localhost:1323/api/v1";
+const apiBase = PUBLIC_API_URL;
 
 export type User = {
   id: string;
@@ -52,6 +52,19 @@ export type Employee = {
   legal_category: string;
   contract_type: string;
   start_date: string;
+  minimum_wage_order: string;
+  minimum_wage_category: string;
+  minimum_wage_order_reference: string;
+  minimum_wage_exemption_reason: string;
+  unionised: boolean;
+  public_service_vehicle: boolean;
+  gratuity_eligibility: "pending_review" | "eligible" | "exempt";
+  resides_more_than_3km: boolean;
+  employer_provides_transport: boolean;
+  employer_provides_meals: boolean;
+  current_contract_type: string | null;
+  current_contract_start_date: string | null;
+  employment_end_date: string | null;
   basic_salary: string;
   employer_provides_accommodation: boolean;
   napsa_number: string | null;
@@ -74,6 +87,16 @@ export type EmployeeInput = {
   legal_category: string;
   contract_type: string;
   start_date: string;
+  minimum_wage_order: string;
+  minimum_wage_category: string;
+  minimum_wage_order_reference?: string;
+  minimum_wage_exemption_reason?: string;
+  unionised: boolean;
+  public_service_vehicle: boolean;
+  gratuity_eligibility: "pending_review" | "eligible" | "exempt";
+  resides_more_than_3km: boolean;
+  employer_provides_transport: boolean;
+  employer_provides_meals: boolean;
   basic_salary: string;
   employer_provides_accommodation: boolean;
   napsa_number?: string;
@@ -106,6 +129,7 @@ export type Contract = {
   status: string;
   start_date: string;
   end_date: string | null;
+  terminated_at: string | null;
   basic_salary: string;
   allowances: Record<string, unknown>;
   terms: string;
@@ -179,6 +203,76 @@ export type LeaveBalance = {
   taken: number;
   closing: number;
 };
+
+export type PayrollPeriod = {
+  id: string;
+  organisation_id: string;
+  period_start: string;
+  period_end: string;
+  status: "draft" | "calculated" | "approved" | "locked";
+  employee_count: number;
+  exception_count: number;
+  total_gross: string;
+  total_employee_deductions: string;
+  total_net_pay: string;
+  total_employer_cost: string;
+  created_by: string;
+  calculated_at: string | null;
+  approved_by: string | null;
+  approved_at: string | null;
+  locked_by: string | null;
+  locked_at: string | null;
+  created_at: string;
+};
+
+export type PayrollLine = { code: string; label: string; amount: string };
+
+export type PayrollResult = {
+  id: string;
+  payroll_period_id: string;
+  employee_id: string;
+  contract_id: string | null;
+  employee_number: string;
+  employee_name: string;
+  contract_type: string;
+  basic_pay: string;
+  housing_allowance: string;
+  transport_allowance: string;
+  lunch_allowance: string;
+  contractual_allowances: string;
+  gross_pay: string;
+  paye_employee: string;
+  napsa_employee: string;
+  nhima_employee: string;
+  pension_employee: string;
+  employee_deductions: string;
+  net_pay: string;
+  napsa_employer: string;
+  nhima_employer: string;
+  pension_employer: string;
+  gratuity_accrual: string;
+  employer_cost: string;
+  earnings: PayrollLine[];
+  deductions: PayrollLine[];
+  employer_cost_lines: PayrollLine[];
+  exceptions: string[];
+};
+
+export type PayslipPeriod = Pick<PayrollPeriod, "id" | "period_start" | "period_end">;
+
+export type EmployeePayslip = Pick<
+  PayrollResult,
+  | "id"
+  | "employee_id"
+  | "employee_number"
+  | "employee_name"
+  | "contract_type"
+  | "gross_pay"
+  | "employee_deductions"
+  | "net_pay"
+  | "earnings"
+  | "deductions"
+>;
 
 export type Document = {
   id: string;
@@ -355,6 +449,32 @@ export const api = {
     const qs = p.toString() ? `?${p.toString()}` : "";
     return request<{ balances: LeaveBalance[] }>(`/leave/balances${qs}`);
   },
+  payrollPeriods: () => request<{ periods: PayrollPeriod[] }>("/payroll/periods"),
+  payrollPeriod: (id: string) =>
+    request<{ period: PayrollPeriod; results: PayrollResult[] }>(`/payroll/periods/${id}`),
+  createPayrollPeriod: (input: { period_start: string; period_end: string }) =>
+    request<{ period: PayrollPeriod }>("/payroll/periods", {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
+  calculatePayroll: (id: string) =>
+    request<{ period: PayrollPeriod; results: PayrollResult[] }>(
+      `/payroll/periods/${id}/calculate`,
+      { method: "POST" },
+    ),
+  approvePayroll: (id: string) =>
+    request<{ period: PayrollPeriod }>(`/payroll/periods/${id}/approve`, {
+      method: "POST",
+    }),
+  lockPayroll: (id: string) =>
+    request<{ period: PayrollPeriod }>(`/payroll/periods/${id}/lock`, {
+      method: "POST",
+    }),
+  myPayslips: () => request<{ periods: PayslipPeriod[] }>("/payroll/payslips/me"),
+  myPayslip: (periodId: string) =>
+    request<{ period: PayslipPeriod; payslip: EmployeePayslip }>(
+      `/payroll/payslips/${periodId}/me`,
+    ),
   statutoryRules: (kind?: string, asOf?: string) => {
     const p = new URLSearchParams();
     if (kind) p.set("kind", kind);
