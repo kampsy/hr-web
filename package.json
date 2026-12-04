@@ -8,9 +8,9 @@
     "#lib/*": "./src/lib/*"
   },
   "scripts": {
-    "dev": "vite dev --port 3101",
+    "dev": "dotenvx run -- vite dev --port 3101",
     "build": "vite build",
-    "preview": "vite preview",
+    "preview": "dotenvx run -- vite preview",
     "prepare": "svelte-kit sync || echo ''",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
@@ -23,6 +23,7 @@
     "test:unit": "vitest"
   },
   "devDependencies": {
+    "@dotenvx/dotenvx": "^2.38.2",
     "@playwright/test": "^1.62.1",
     "@sveltejs/adapter-node": "6.0.0-next.10",
     "@sveltejs/kit": "next",
